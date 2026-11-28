@@ -4,8 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>KnowForge — Private Knowledge Operating Layer</title>
+  <title>KnowForge — A Searchable Wiki from PDFs</title>
 
+  <link rel="stylesheet" href="../assets/css/case-study.css">
   <style>
     * {
       margin: 0;
@@ -132,8 +133,9 @@
 
 <body>
   <div class="container">
+    <a class="case-study__back" href="../index.html#portfolio">Back to selected work</a>
     <h1 class="project-title">KnowForge</h1>
-    <p class="project-subtitle">A private knowledge operating layer that compiles unstructured PDFs into a queryable wiki</p>
+    <p class="project-subtitle">A personal research project that turns PDFs into a searchable wiki</p>
 
     <div class="project-meta">
       <p><strong>Tech Stack:</strong> Python, FastAPI, PostgreSQL, Pinecone, LangGraph, BM25</p>
@@ -149,8 +151,8 @@
       query.
     </p>
     <p>
-      The result is a private, self-hosted operating layer for personal and organisational knowledge — no vendor, no
-      data leaving the machine, and every answer traceable back to a source passage.
+      The resulting wiki stores source references so readers can trace answers back to the original passages.
+      The retrieval stack described here uses Pinecone for vector search.
     </p>
 
     <h3 class="section-header">Compilation Pipeline</h3>
@@ -175,8 +177,7 @@
       <p>
         Dense vector search (Pinecone) and lexical BM25 each fail in different ways — vectors miss exact identifiers,
         BM25 misses paraphrase. KnowForge runs both and fuses the ranked lists with
-        <strong>Reciprocal Rank Fusion</strong>, which consistently beats either retriever alone without needing score
-        calibration.
+        <strong>Reciprocal Rank Fusion</strong>, which combines rankings without requiring the retrievers to use the same score scale.
       </p>
     </div>
 

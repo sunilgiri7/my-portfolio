@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Sunil Giri built document ingestion and event detection for financial reconciliation at AcoBloom International.">
+  <title>Financial Document Reconciliation | Sunil Giri</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Sora:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/case-study.css">
+</head>
+<body>
+  <main class="case-study">
+    <a class="case-study__back" href="../index.html#portfolio">Back to selected work</a>
+    <header>
+      <p class="case-study__context">AcoBloom International · Senior Associate AI/ML Engineer</p>
+      <h1>Automating financial document reconciliation</h1>
+      <p class="case-study__lead">I built ingestion and event-detection pipelines that turn invoices and bank
+        statements into structured inputs for reconciliation.</p>
+    </header>
+
+    <section aria-labelledby="problem">
+      <h2 id="problem">The workflow</h2>
+      <p>Financial documents contain the information reconciliation needs in different formats. The system uses
+        multimodal OCR to read invoices and bank statements, extracts structured features, and feeds those
+        features into rules that identify business events for downstream reconciliation.</p>
+      <ol class="case-study__flow" aria-label="Document processing stages">
+        <li>Ingest documents</li>
+        <li>Read with OCR</li>
+        <li>Extract structured features</li>
+        <li>Detect reconciliation events</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="ownership">
+      <h2 id="ownership">What I built</h2>
+      <p>I implemented the ingestion and extraction pipelines and authored the rules that identify business
+        events. Extraction and event detection are separate stages. The first turns document content into
+        structured features. The second applies reconciliation logic to those features.</p>
+    </section>
+  </main>
+</body>
+</html>

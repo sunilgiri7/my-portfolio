@@ -6,6 +6,7 @@
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>CMMS IoT Telemetry Platform &amp; RAG Diagnostics</title>
 
+  <link rel="stylesheet" href="../assets/css/case-study.css">
   <style>
     * {
       margin: 0;
@@ -159,6 +160,7 @@
 
 <body>
   <div class="container">
+    <a class="case-study__back" href="../index.html#portfolio">Back to selected work</a>
     <h1 class="project-title">CMMS IoT Telemetry Platform &amp; RAG Diagnostics</h1>
     <p class="project-subtitle">Real-time industrial telemetry, paired with a retrieval assistant that answers
       maintenance questions</p>
@@ -177,6 +179,11 @@
       platform closes both gaps: a telemetry backend that keeps years of high-resolution sensor history queryable in
       real time, and a RAG assistant that reads the documentation.
     </p>
+
+    <h3 class="section-header">What I owned</h3>
+    <p>I built and maintained the ingestion backend and designed the continuous aggregates and WebSocket delivery
+      used by the dashboards. Recent views can use raw readings, while long-range views use hourly and daily
+      aggregates to avoid scanning the full history on each request.</p>
 
     <h3 class="section-header">Architecture</h3>
     <div class="flow">
@@ -206,8 +213,9 @@
       <div class="metric"><strong>100+</strong><span>Sensors streaming live</span></div>
     </div>
     <p>
-      The win was not a better model — it was removing the wait. Aggregates and WebSockets made the platform feel
-      instant, and the assistant absorbed the repetitive questions that used to land on the support desk.
+      The dashboards could serve recent raw readings and up to five years of aggregated history. The assistant gave
+      maintenance teams a way to search documentation from their existing workflow. See also the
+      <a href="fault-classification.html">industrial fault classification case study</a>.
     </p>
 
     <h3 class="section-header">Technology Stack</h3>

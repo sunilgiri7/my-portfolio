@@ -2,7 +2,7 @@
 
 > https://giridevspace.netlify.app/
 
-Static portfolio site for **Sunil Giri**, AI/ML Engineer. Plain HTML, CSS and jQuery — **no build step, no dependencies to install**. Push the files and they are served as-is.
+Static portfolio site for **Sunil Giri**, AI/ML Engineer. Plain HTML and CSS — **no build step, no dependencies to install**. Push the files and they are served as-is.
 
 ## Deploying (GitHub Pages)
 
@@ -15,14 +15,13 @@ All asset paths are relative, so the site works at a domain root or in a project
 ## Structure
 
 ```
-index.html              Single-page site: hero, about, education, experience,
-                        skills, portfolio grid, contact
+index.html              Homepage with featured case studies, experience, and contact
 assets/
   css/style.css         All custom styling and design tokens
-  js/main.js            Motion layer: section reveal, nav, isotope filters, venobox
+  css/case-study.css    Shared case-study styles
   img/                  Profile, education, certification and project imagery
   vendor/               Vendored front-end libraries (see below)
-projects/               Standalone project detail pages, opened in a Venobox iframe
+projects/               Standalone project detail pages
 favicon.png
 ```
 
@@ -33,10 +32,6 @@ Committed rather than CDN-loaded, so the site has no third-party runtime depende
 | Library | Version | Used for |
 | --- | --- | --- |
 | Bootstrap | 4.4.1 | Grid and layout |
-| jQuery | 3.x | DOM and event handling |
-| Isotope | 3.0.6 | Portfolio category filtering |
-| Venobox | — | Project detail lightbox / iframe |
-| Typed.js | — | Hero typing animation |
 | Boxicons, Icofont, Remixicon | — | Icon fonts (woff2 + woff only) |
 
 ## Editing
