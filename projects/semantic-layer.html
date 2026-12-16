@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Sunil Giri built a self-hosted Cube semantic layer that gives chat and dashboards one definition of each financial KPI.">
+  <title>Semantic Layer for Financial Analytics | Sunil Giri</title>
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/case-study.css">
+  <script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+  <main class="case-study">
+    <a class="case-study__back" href="../index.html#portfolio">Back to selected work</a>
+    <header>
+      <p class="case-study__context"><a href="https://www.acobloom.com/" target="_blank" rel="noopener">AcoBloom International</a> · Data and analytics engineering</p>
+      <h1>One definition of every number</h1>
+      <p class="case-study__lead">A self-hosted Cube semantic layer that gives the CFO assistant and custom dashboards a shared, documented definition of revenue, cash, cost, utilisation and other KPIs.</p>
+    </header>
+
+    <section aria-labelledby="results">
+      <h2 id="results">At a glance</h2>
+      <dl class="case-study__stats">
+        <div><dt>measures in the model</dt><dd>500+</dd></div>
+        <div><dt>cubes, exposed through 100 views</dt><dd>70</dd></div>
+        <div><dt>first-query compile delay removed for each new organisation (observed in QA)</dt><dd>~50s</dd></div>
+      </dl>
+    </section>
+    <section aria-labelledby="problem">
+      <h2 id="problem">Why it was needed</h2>
+      <p>When an AI writes SQL freely, the same question can produce two different totals. Finance users stop trusting a tool the first time that happens. Metrics needed to be defined once, reviewed, and reused everywhere.</p>
+    </section>
+    <section aria-labelledby="role">
+      <h2 id="role">My role</h2>
+      <p>I set up the Cube service for Azure hosting, wrote its model loading and configuration, and built many of its finance and operations metrics. The model has since grown with contributions from the team.</p>
+    </section>
+    <section aria-labelledby="decisions">
+      <h2 id="decisions">What I solved</h2>
+      <ul>
+        <li><strong>Layered models.</strong> Certified chat metrics are kept apart from the custom-dashboard layer, so new work cannot silently change existing answers.</li>
+        <li><strong>Correct aggregation.</strong> Cross-site percentages add numerators and denominators before dividing, instead of averaging site percentages.</li>
+        <li><strong>Faster cold starts.</strong> Tenants share one compiled model, so it is no longer recompiled for each organisation.</li>
+        <li><strong>Portable deployments.</strong> Database schema prefixes are resolved when models load, so one codebase serves different environments. Model changes invalidate the compiled cache automatically.</li>
+        <li><strong>Documentation as part of the model.</strong> Measure descriptions and a metric-to-cube map tell both engineers and the AI what each figure means.</li>
+      </ul>
+    </section>
+    <section aria-labelledby="stack">
+      <h2 id="stack">Technology</h2>
+      <ul class="case-study__tags"><li>Cube</li><li>Cube Store</li><li>PostgreSQL</li><li>JavaScript</li><li>YAML</li><li>Docker</li><li>Azure</li></ul>
+    </section>
+      <nav class="case-next" aria-label="More case studies"><a href="../index.html#portfolio">All work</a><a href="financial-documents.html">Next: Accounting intelligence</a></nav>
+  </main>
+</body>
+</html>

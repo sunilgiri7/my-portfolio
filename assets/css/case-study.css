@@ -1,52 +1,66 @@
-.case-study {
-  width: min(100% - 2rem, 52rem);
-  margin-inline: auto;
-  padding-block: 2rem 4rem;
-  line-height: 1.65;
-}
+/* Shared by every case study. Tokens come from style.css. */
+body { padding-bottom: 5rem; }
+.case-study, .container { width: min(100% - 2.5rem, 48rem); margin-inline: auto; padding-top: 5rem; }
+.case-study__back { display: inline-block; margin-bottom: 2.5rem; font-weight: 600; text-decoration: none; }
+.case-study__back::before { content: "‹ "; }
+.case-study__back:hover { text-decoration: underline; }
 
-.case-study__back {
-  display: inline-block;
-  color: #3ee0a0;
-  margin-bottom: 2rem;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
+h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); letter-spacing: -.015em; margin-bottom: 1.25rem; }
+.case-study__context, .project-subtitle { color: var(--muted); }
+.case-study__context { margin-bottom: .75rem; }
+.case-study__lead { font: 400 1.35rem/1.55 var(--serif); margin-top: 1rem; }
 
-.case-study h1 {
-  font-family: var(--serif);
-  font-size: clamp(2.5rem, 7vw, 4rem);
-  font-weight: 400;
-  line-height: 1.05;
-  margin: 0 0 1rem;
-}
+h2, .section-header { font: 500 1.7rem/1.2 var(--serif); margin: 3.5rem 0 1rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.case-study section h2 { margin-top: 3.5rem; }
+h4 { font-size: 1.2rem; margin-bottom: .5rem; }
+.container p, .case-study section p { margin-bottom: 1rem; color: var(--muted); }
+.container ul, .case-study ul { padding-left: 1.2rem; }
+li { margin-bottom: .6rem; color: var(--muted); }
+strong { color: var(--ink); }
 
-.case-study__context {
-  color: var(--accent);
-}
+.case-study__stats, .stats-grid, .metric-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: .75rem; margin-block: 1rem; }
+.case-study__stats div, .stat-card, .metric { display: flex; flex-direction: column; padding: 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.case-study__stats div { flex-direction: column-reverse; justify-content: flex-end; }
+.case-study__stats dd, .stat-number, .metric strong { font: 400 2.1rem/1.15 var(--serif); color: var(--accent); }
+.case-study__stats dt, .stat-label, .metric span { font-size: .9rem; color: var(--muted); }
 
-.case-study__lead,
-.case-study section p {
-  color: var(--muted);
-}
+.feature-box { margin-bottom: 1.5rem; }
+.highlight-box, .project-meta { background: var(--tint); border-radius: 12px; padding: 1.25rem 1.5rem; margin-block: 1.25rem; }
+.highlight-box p, .project-meta p { margin-bottom: .25rem; }
 
-.case-study section {
-  border-top: 1px solid var(--line);
-  margin-top: 2rem;
-  padding-top: 1rem;
-}
+.case-study__tags, .tech-stack { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; }
+.case-study ul.case-study__tags { padding: 0; }
+.case-study__tags li, .tech-badge { margin: 0; padding: .3rem .8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: .9rem; color: var(--ink); }
+.flow { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-block: 1rem; color: var(--muted); }
+.flow span { padding: .3rem .8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
 
-.case-study__flow {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-  gap: 0.75rem;
-  padding: 0;
-  list-style-position: inside;
-}
+.case-next { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 4rem; padding: 1.5rem; background: var(--deep); border-radius: 12px; }
+.case-next a { color: #fff; font: 400 1.25rem var(--serif); }
 
-.case-study__flow li {
-  padding: 0.75rem;
-  background: var(--bg-elev);
-  border: 1px solid var(--line);
-  border-radius: 0.75rem;
+@supports (animation-timeline: scroll()) {
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: 3px; background: var(--accent); transform-origin: left; animation: progress linear; animation-timeline: scroll(); z-index: 10; }
 }
+@keyframes progress { from { transform: scaleX(0); } }
+.flow span:nth-child(even) { border: 0; background: none; padding: 0; }
+
+/* Journey, event chain and morning view */
+.vision h3 { font-size: 1.3rem; margin: 2.5rem 0 1rem; }
+.case-study .journey, .case-study .chain { list-style: none; padding: 0; }
+.journey { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; counter-reset: step; }
+.journey li { counter-increment: step; margin: 0; padding: 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.journey li::before { content: counter(step); display: grid; place-items: center; width: 1.9rem; height: 1.9rem; margin-bottom: .6rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: .9rem; }
+.journey h3 { margin: 0 0 .25rem; }
+.case-study .journey p { margin: 0; font-size: .95rem; }
+.chain li { position: relative; margin: 0; padding: 0 0 1.5rem 2.25rem; }
+.chain li::before { content: ""; position: absolute; left: 0; top: .35rem; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--accent); background: var(--paper); }
+.chain li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 1.5rem; bottom: -.2rem; width: 2px; background: var(--accent); transform-origin: top; }
+.chain strong, .chain span { display: block; }
+.command { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; padding: 1rem; background: var(--deep); border-radius: 14px; }
+.command div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: .75rem; }
+.command dd { margin: 0; font: 400 2.25rem/1.1 var(--serif); color: #9fd8d0; }
+.command dt { font-weight: 400; font-size: .9rem; color: #c3d0dc; }
+.case-study section p.fine { font-size: .875rem; margin-top: .5rem; }
+@supports (animation-timeline: view()) {
+  .journey li, .chain li { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+}
+@media (max-width: 520px) { .command { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

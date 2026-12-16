@@ -4,156 +4,12 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Image Screening Project</title>
-
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/case-study.css">
-  <style>
-    /* ======= Base Reset ======= */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: "Open Sans", sans-serif;
-      color: #fff;
-      background: #040d19;
-      padding: 20px;
-      line-height: 1.6;
-    }
-
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    /* ======= Typography ======= */
-    .project-title {
-      font-size: 28px;
-      font-weight: 700;
-      color: #12d640;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-
-    .section-header {
-      font-size: 20px;
-      font-weight: 600;
-      color: #12d640;
-      margin-top: 25px;
-      margin-bottom: 12px;
-      border-bottom: 2px solid rgba(18, 214, 64, 0.3);
-      padding-bottom: 8px;
-    }
-
-    p {
-      margin-bottom: 15px;
-      color: #ddd;
-    }
-
-    ul {
-      margin-left: 20px;
-    }
-
-    ul li {
-      margin-bottom: 8px;
-      color: #ccc;
-    }
-
-    strong {
-      color: #12d640;
-    }
-
-    /* ======= Info Boxes ======= */
-    .project-meta {
-      background: rgba(18, 214, 64, 0.1);
-      padding: 15px;
-      border-radius: 8px;
-      margin-bottom: 25px;
-      border-left: 4px solid #12d640;
-    }
-
-    .project-meta p {
-      margin: 8px 0;
-      font-size: 14px;
-    }
-
-    .project-meta strong {
-      color: #12d640;
-    }
-
-    .feature-box {
-      background: rgba(255, 255, 255, 0.03);
-      padding: 15px;
-      border-radius: 6px;
-      margin-bottom: 15px;
-      border-left: 3px solid #12d640;
-    }
-
-    .feature-box h4 {
-      color: #12d640;
-      font-size: 18px;
-      margin-bottom: 10px;
-    }
-
-    .feature-box ul {
-      margin-left: 20px;
-      margin-top: 10px;
-    }
-
-    .feature-box ul li {
-      margin-bottom: 8px;
-      color: #ccc;
-    }
-
-    .highlight-box {
-      background: rgba(18, 214, 64, 0.15);
-      border: 2px solid rgba(18, 214, 64, 0.4);
-      padding: 15px;
-      border-radius: 8px;
-      margin: 20px 0;
-    }
-
-    .highlight-box h4 {
-      color: #12d640;
-      margin-bottom: 10px;
-      font-size: 18px;
-    }
-
-    /* ======= Tech Stack ======= */
-    .tech-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 15px;
-    }
-
-    .tech-badge {
-      background: #12d640;
-      color: #010e1b;
-      padding: 6px 12px;
-      border-radius: 15px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    /* ======= GitHub / Button ======= */
-    .github-link {
-      display: inline-block;
-      background: #12d640;
-      color: #010e1b;
-      padding: 10px 20px;
-      border-radius: 5px;
-      text-decoration: none;
-      font-weight: 600;
-      margin-top: 10px;
-    }
-
-    .github-link:hover {
-      background: #0ea534;
-      color: #fff;
-    }
-  </style>
+  <script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script>
+  <script src="../assets/js/site.js" defer></script>
 </head>
 
 <body>
@@ -166,7 +22,7 @@
     <div class="project-meta">
       <p><strong>Tech Stack:</strong> Python, TensorFlow, Keras, NumPy, NLTK, Transfer Learning, JavaScript, HTML</p>
       <p><strong>Project Type:</strong> Deep Learning / Computer Vision</p>
-      <p><strong>GitHub:</strong> <a href="https://github.com/sunilgiri7/End-to-End_image_screening_project" target="_blank" style="color: #12d640;">View Repository</a></p>
+      <p><strong>GitHub:</strong> <a href="https://github.com/sunilgiri7/End-to-End_image_screening_project" target="_blank" rel="noopener">View Repository</a></p>
     </div>
 
     <!-- ======= Overview Section ======= -->
@@ -184,7 +40,7 @@
 
     <!-- ======= Highlight Box ======= -->
     <div class="highlight-box">
-      <h4>🎯 Key Achievement</h4>
+      <h4>Key Achievement</h4>
       <p>
         Achieved <strong>94.8% caption accuracy</strong> on the test dataset and successfully deployed an interactive web
         interface where users can upload any image and receive an AI-generated caption in real time.
@@ -203,7 +59,7 @@
     <h3 class="section-header">Solution & Approach</h3>
 
     <div class="feature-box">
-      <h4>🧠 Core Model / Algorithm</h4>
+      <h4>Core Model / Algorithm</h4>
       <ul>
         <li><strong>VGG16</strong> for image feature extraction.</li>
         <li><strong>LSTM</strong> for text sequence generation.</li>
@@ -212,7 +68,7 @@
     </div>
 
     <div class="feature-box">
-      <h4>🔄 Workflow</h4>
+      <h4>Workflow</h4>
       <ul>
         <li>Extract image features using a pre-trained CNN (VGG16).</li>
         <li>Process captions through tokenization and embedding layers.</li>
@@ -260,11 +116,7 @@
     </ul>
 
     <!-- ======= GitHub Link ======= -->
-    <div style="text-align: center; margin-top: 30px;">
-      <a href="https://github.com/sunilgiri7/End-to-End_image_screening_project" target="_blank" class="github-link">
-        View Project on GitHub →
-      </a>
-    </div>
+    <p><a class="button" href="https://github.com/sunilgiri7/End-to-End_image_screening_project" target="_blank" rel="noopener">View project on GitHub</a></p>
   </div>
 </body>
 </html>

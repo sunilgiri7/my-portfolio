@@ -3,41 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How Sunil Giri built document ingestion and event detection for financial reconciliation at AcoBloom International.">
-  <title>Financial Document Reconciliation | Sunil Giri</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Sora:wght@400;500;600;700&amp;display=swap">
+  <meta name="description" content="How Sunil Giri improved extraction and categorisation accuracy in an accounting intelligence platform at AcoBloom International.">
+  <title>Accounting Intelligence Platform | Sunil Giri</title>
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/case-study.css">
+  <script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script>
+  <script src="../assets/js/site.js" defer></script>
 </head>
 <body>
   <main class="case-study">
     <a class="case-study__back" href="../index.html#portfolio">Back to selected work</a>
     <header>
-      <p class="case-study__context">AcoBloom International · Senior Associate AI/ML Engineer</p>
-      <h1>Automating financial document reconciliation</h1>
-      <p class="case-study__lead">I built ingestion and event-detection pipelines that turn invoices and bank
-        statements into structured inputs for reconciliation.</p>
+      <p class="case-study__context"><a href="https://www.acobloom.com/" target="_blank" rel="noopener">AcoBloom International</a> · Accounting Intelligence Platform</p>
+      <h1>From bank statements to business events</h1>
+      <p class="case-study__lead">The platform reads bank statements and categorises their transactions. Our team is now building its next version,
+        an accounting workspace that notices what has happened in a business and prepares the work that follows.</p>
     </header>
 
-    <section aria-labelledby="problem">
-      <h2 id="problem">The workflow</h2>
-      <p>Financial documents contain the information reconciliation needs in different formats. The system uses
-        multimodal OCR to read invoices and bank statements, extracts structured features, and feeds those
-        features into rules that identify business events for downstream reconciliation.</p>
-      <ol class="case-study__flow" aria-label="Document processing stages">
-        <li>Ingest documents</li>
-        <li>Read with OCR</li>
-        <li>Extract structured features</li>
-        <li>Detect reconciliation events</li>
+    <section class="vision" aria-labelledby="vision">
+      <h2 id="vision">What we are building</h2>
+      <ol class="journey">
+        <li><h3>Understand</h3><p>Connects to the books, checks their health and learns how the company accounts.</p></li>
+        <li><h3>Receive</h3><p>Takes in invoices, statements, timesheets and other business information.</p></li>
+        <li><h3>Think</h3><p>Decides the right accounting treatment.</p></li>
+        <li><h3>Execute</h3><p>Prepares the entry. The accountant approves before anything is posted.</p></li>
+        <li><h3>Check</h3><p>Supports reconciliation, month-end close and health reviews.</p></li>
+        <li><h3>Learn</h3><p>Uses approved corrections to improve the next recommendation.</p></li>
       </ol>
+      <h3>One business event, followed to the end</h3>
+      <ol class="chain">
+        <li><strong>Equipment invoice arrives</strong><span>Recognised as an asset purchase</span></li>
+        <li><strong>Bill is prepared</strong><span>Waits for the accountant's approval</span></li>
+        <li><strong>Asset is registered</strong><span>Useful life and method are confirmed</span></li>
+        <li><strong>Depreciation falls due</strong><span>A journal is prepared each month</span></li>
+        <li><strong>Month end is checked</strong><span>Anything missing is raised</span></li>
+      </ol>
+      <h3>What the accountant will see each morning</h3>
+      <dl class="command">
+        <div><dt>vendor bills to review</dt><dd>12</dd></div>
+        <div><dt>customer invoices prepared</dt><dd>4</dd></div>
+        <div><dt>receipts ready to apply</dt><dd>6</dd></div>
+        <div><dt>depreciation journals due</dt><dd>3</dd></div>
+        <div><dt>items needing clarification</dt><dd>5</dd></div>
+        <div><dt>financial health alerts</dt><dd>2</dd></div>
+      </dl>
+      <p class="fine">Illustrative workload.</p>
     </section>
 
-    <section aria-labelledby="ownership">
-      <h2 id="ownership">What I built</h2>
-      <p>I implemented the ingestion and extraction pipelines and authored the rules that identify business
-        events. Extraction and event detection are separate stages. The first turns document content into
-        structured features. The second applies reconciliation logic to those features.</p>
+    <section aria-labelledby="problem">
+      <h2 id="problem">The challenge behind it today</h2>
+      <p>Statements differ from bank to bank. A debit can be read as a credit, a cheque can appear twice (once in the list and once as an image), and a short bank memo may not say who was paid. Each of these becomes a wrong entry that an accountant has to find and fix.</p>
     </section>
+    <section aria-labelledby="role">
+      <h2 id="role">My role</h2>
+      <p>The platform is a team product. My work focused on the foundation everything else depends on: making extraction and categorisation correct on difficult real-world bank statements.</p>
+    </section>
+    <section aria-labelledby="work">
+      <h2 id="work">What I improved</h2>
+      <ul>
+        <li><strong>Cheques.</strong> Used the payee on the cheque image to identify the vendor, and stopped the same cheque being counted twice.</li>
+        <li><strong>Deduplication.</strong> Removed repeated rows while keeping genuine identical transactions, such as recurring bank fees.</li>
+        <li><strong>Debit and credit accuracy.</strong> Strengthened sign detection for wire transfers, statement deposits and card transactions, including day-first and month-first dates.</li>
+        <li><strong>Vendor and account matching.</strong> Refined how historical records are preferred, and added consistency checks between the vendor, the direction of money and the suggested account.</li>
+        <li><strong>Early rejection.</strong> Added checks that stop empty or non-financial documents before they consume processing and model calls.</li>
+        <li><strong>Maintainability.</strong> Broke up large extraction and pipeline logic and added tests for the edge cases fixed.</li>
+      </ul>
+    </section>
+    <section aria-labelledby="stack">
+      <h2 id="stack">Technology</h2>
+      <ul class="case-study__tags"><li>Python</li><li>Celery</li><li>Redis</li><li>PostgreSQL</li><li>OpenAI</li><li>PyMuPDF</li><li>pandas</li><li>pytest</li></ul>
+    </section>
+      <nav class="case-next" aria-label="More case studies"><a href="../index.html#portfolio">All work</a><a href="cmms-iot.html">Next: Industrial telemetry</a></nav>
   </main>
 </body>
 </html>

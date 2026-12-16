@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Sunil Giri designed a CFO analyst agent at AcoBloom International: governed data access, verified figures, access control and evaluation.">
+  <title>AI Financial Analyst for CFOs | Sunil Giri</title>
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/case-study.css">
+  <script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script>
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+  <main class="case-study">
+    <a class="case-study__back" href="../index.html#portfolio">Back to selected work</a>
+    <header>
+      <p class="case-study__context"><a href="https://www.acobloom.com/" target="_blank" rel="noopener">AcoBloom International</a> · Senior Associate AI/ML Engineer</p>
+      <h1>An AI financial analyst that CFOs can check</h1>
+      <p class="case-study__lead">A financial assistant inside finance dashboards, with chat, voice and self-service dashboards. Leaders ask about revenue, cost, cash, profitability and operations in plain English, and get answers built from real query results.</p>
+    </header>
+
+    <section aria-labelledby="results">
+      <h2 id="results">At a glance</h2>
+      <dl class="case-study__stats">
+        <div><dt>evaluation cases passed on the first live run of the new agent</dt><dd>25/25</dd></div>
+        <div><dt>lower cost per cached model step through prompt caching (estimated)</dt><dd>90%+</dd></div>
+        <div><dt>automated tests in the codebase</dt><dd>900+</dd></div>
+        <div><dt>allow-listed data tables the agent can query safely</dt><dd>70+</dd></div>
+      </dl>
+    </section>
+    <section aria-labelledby="problem">
+      <h2 id="problem">The problem</h2>
+      <p>The first version answered well only when a question matched a shape someone had already coded. It relied on routing rules, semantic metric matching and a chain of narrow model calls, each seeing only part of the picture. A new wording could break it, and it could not look at a result and dig further into why a number moved.</p>
+    </section>
+    <section aria-labelledby="role">
+      <h2 id="role">My role</h2>
+      <p>I built features into the first version, then designed and wrote the core of the second: the agent loop, query safety layer, answer verification, access control, caching, dashboard planner and evaluation tooling. I worked with teammates on the voice channel and the wider product.</p>
+    </section>
+    <section aria-labelledby="decisions">
+      <h2 id="decisions">Engineering decisions that mattered</h2>
+      <ul>
+        <li><strong>One capable analyst instead of many narrow steps.</strong> The pipeline became a single agent that holds the business definitions, date rules and data model in context, and can query, check the result and investigate further.</li>
+        <li><strong>Governed metrics first, SQL second.</strong> Standard KPIs come from a <a href="semantic-layer.html">Cube semantic layer</a>. Read-only SQL covers what Cube cannot, after it has been parsed, checked against allow-lists and regenerated.</li>
+        <li><strong>The model explains; code does the maths.</strong> Arithmetic runs in a restricted evaluator, and tables and charts reference query results directly, so the model never retypes them.</li>
+        <li><strong>Two checks before a user sees a figure.</strong> A grounding check matches money and percentage figures in the text against real results. A second model then reviews whether the right metric and period were used.</li>
+        <li><strong>Security enforced in code, not in the prompt.</strong> Role-based access applies at every data tool. Personal data is hidden or refused, and input guards stop injection and data-change attempts before any model call.</li>
+        <li><strong>Cost and speed treated as features.</strong> Prompt caching, an answer cache that expires when its source data changes, connection pooling and timeouts with fallbacks.</li>
+      </ul>
+    </section>
+    <section aria-labelledby="quality">
+      <h2 id="quality">Keeping it reliable after release</h2>
+      <p>Trust in a finance assistant has to be measured, not assumed. I built the feedback loop around it: every answer is traced with its queries, time and cost; users rate answers; reviewed failures become permanent regression cases; and a release gate compares pass rate, cost and speed before a new version ships.</p>
+    </section>
+    <section aria-labelledby="voice">
+      <h2 id="voice">Voice agent</h2>
+      <p>Leaders can ask the same questions aloud. Spoken questions that need data run through the same analyst,
+        tools and grounding checks as typed ones, so voice does not become a second, less accurate assistant. I built
+        this with teammates.</p>
+      <ul>
+        <li><strong>Fast to start speaking.</strong> Answers stream sentence by sentence, so playback can begin before the whole answer is written.</li>
+        <li><strong>Written for the ear.</strong> Charts-and-bullets text becomes short spoken language, with amounts and abbreviations read naturally.</li>
+        <li><strong>Natural conversation.</strong> Greetings and thanks get an instant reply without a model call, and follow-up questions keep their context.</li>
+        <li><strong>External voicebot.</strong> An ElevenLabs integration runs longer analyses as background jobs and logs each turn for review.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="diy">
+      <h2 id="diy">DIY dashboards from a sentence</h2>
+      <p>A user describes the dashboard they want, such as a cost breakdown or a ranking of practices, and receives
+        ready-to-render widgets. I built the planner and the rules behind it.</p>
+      <ul>
+        <li><strong>AI interprets, code builds.</strong> The model chooses the measures, breakdowns and periods; code constructs and validates the widgets.</li>
+        <li><strong>Only what can run.</strong> Unknown or unavailable measures are dropped, and the user is told when a request cannot be met.</li>
+        <li><strong>Reliable fallback.</strong> If the model's plan is invalid, a rule-based path produces the dashboard instead.</li>
+        <li><strong>Role-aware.</strong> Users can only build dashboards from the areas their role is allowed to open.</li>
+        <li><strong>Iterative.</strong> Follow-ups such as "also add lab fees by practice" extend the current dashboard.</li>
+      </ul>
+    </section>
+    <section aria-labelledby="stack">
+      <h2 id="stack">Technology</h2>
+      <ul class="case-study__tags"><li>Python</li><li>Django</li><li>Claude</li><li>LiteLLM</li><li>Cube</li><li>PostgreSQL</li><li>Redis</li><li>sqlglot</li><li>Server-Sent Events</li><li>ElevenLabs</li><li>Docker</li><li>Azure</li></ul>
+    </section>
+      <nav class="case-next" aria-label="More case studies"><a href="../index.html#portfolio">All work</a><a href="semantic-layer.html">Next: Semantic layer</a></nav>
+  </main>
+</body>
+</html>

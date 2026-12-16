@@ -5,162 +5,12 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Asset-Support Chatbot</title>
-
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/case-study.css">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: "Open Sans", sans-serif;
-      color: #fff;
-      background: #040d19;
-      padding: 20px;
-      line-height: 1.6;
-    }
-    
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-    
-    .project-title {
-      font-size: 28px;
-      font-weight: 700;
-      color: #12d640;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-    
-    .project-meta {
-      background: rgba(18, 214, 64, 0.1);
-      padding: 15px;
-      border-radius: 8px;
-      margin-bottom: 25px;
-      border-left: 4px solid #12d640;
-    }
-    
-    .project-meta p {
-      margin: 8px 0;
-      font-size: 14px;
-    }
-    
-    .project-meta strong {
-      color: #12d640;
-    }
-    
-    .section-header {
-      font-size: 20px;
-      font-weight: 600;
-      color: #12d640;
-      margin-top: 25px;
-      margin-bottom: 12px;
-      border-bottom: 2px solid rgba(18, 214, 64, 0.3);
-      padding-bottom: 8px;
-    }
-    
-    p {
-      margin-bottom: 15px;
-      color: #ddd;
-    }
-    
-    .feature-box {
-      background: rgba(255, 255, 255, 0.03);
-      padding: 15px;
-      border-radius: 6px;
-      margin-bottom: 15px;
-      border-left: 3px solid #12d640;
-    }
-    
-    .feature-box h4 {
-      color: #12d640;
-      font-size: 18px;
-      margin-bottom: 10px;
-    }
-    
-    .feature-box ul {
-      margin-left: 20px;
-      margin-top: 10px;
-    }
-    
-    .feature-box ul li {
-      margin-bottom: 8px;
-      color: #ccc;
-    }
-    
-    .highlight-box {
-      background: rgba(18, 214, 64, 0.15);
-      border: 2px solid rgba(18, 214, 64, 0.4);
-      padding: 15px;
-      border-radius: 8px;
-      margin: 20px 0;
-    }
-    
-    .highlight-box h4 {
-      color: #12d640;
-      margin-bottom: 10px;
-      font-size: 18px;
-    }
-    
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 15px;
-      margin: 20px 0;
-    }
-    
-    .stat-card {
-      background: rgba(18, 214, 64, 0.1);
-      padding: 15px;
-      border-radius: 6px;
-      text-align: center;
-      border: 1px solid rgba(18, 214, 64, 0.3);
-    }
-    
-    .stat-number {
-      font-size: 28px;
-      font-weight: 700;
-      color: #12d640;
-    }
-    
-    .stat-label {
-      font-size: 12px;
-      color: #aaa;
-      margin-top: 5px;
-    }
-    
-    .tech-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 15px;
-    }
-    
-    .tech-badge {
-      background: #12d640;
-      color: #010e1b;
-      padding: 6px 12px;
-      border-radius: 15px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    ul {
-      margin-left: 20px;
-    }
-
-    ul li {
-      margin-bottom: 8px;
-      color: #ccc;
-    }
-
-    strong {
-      color: #12d640;
-    }
-  </style>
+  <script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script>
+  <script src="../assets/js/site.js" defer></script>
 </head>
 
 <body>
@@ -172,7 +22,7 @@
     <div class="project-meta">
       <p><strong>Duration:</strong> March 2025 – April 2025</p>
       <p><strong>Role:</strong> AI/ML Engineer</p>
-      <p><strong>Company:</strong> Presage Insights</p>
+      <p><strong>Company:</strong> <a href="https://www.presageinsights.ai/" target="_blank" rel="noopener">Presage Insights</a></p>
       <p><strong>Type:</strong> RAG-Based, Asset-Specific Chatbot with Real-Time Data Insights</p>
     </div>
 
@@ -185,9 +35,9 @@
     </p>
 
     <div class="highlight-box">
-      <h4>🎯 Key Achievement</h4>
+      <h4>Key Achievement</h4>
       <p>
-        Reduced support ticket volume by <strong>40%</strong> and equipment downtime predictions by <strong>60%</strong> 
+        Reduced support ticket volume by <strong>40%</strong> and downtime-prediction latency by <strong>60%</strong> 
         through automated, context-aware maintenance insights. Successfully onboarded <strong>50+ enterprise users</strong> 
         during the beta phase with <strong>99.9% system uptime</strong>.
       </p>
@@ -196,7 +46,7 @@
     <h3 class="section-header">Core Features & Capabilities</h3>
 
     <div class="feature-box">
-      <h4>🤖 Intelligent Query Routing System</h4>
+      <h4>Intelligent Query Routing System</h4>
       <p>
         Implemented an LLM-based intelligent classifier that analyzes user queries and automatically routes them to the 
         appropriate processing tool:
@@ -211,7 +61,7 @@
     </div>
 
     <div class="feature-box">
-      <h4>📚 RAG-Based Document Intelligence</h4>
+      <h4>RAG-Based Document Intelligence</h4>
       <p>Built a sophisticated Retrieval-Augmented Generation pipeline for technical documentation:</p>
       <ul>
         <li>Automated document chunking and preprocessing of technical manuals</li>
@@ -224,7 +74,7 @@
     </div>
 
     <div class="feature-box">
-      <h4>📊 Real-Time Signal Processing & Analytics</h4>
+      <h4>Real-Time Signal Processing & Analytics</h4>
       <p>Integrated live sensor data analysis capabilities for predictive maintenance:</p>
       <ul>
         <li>Real-time analysis of velocity, acceleration, spectrum, and harmonics</li>
@@ -237,7 +87,7 @@
     </div>
 
     <div class="feature-box">
-      <h4>🔍 Web Search Integration</h4>
+      <h4>Web Search Integration</h4>
       <p>Enhanced chatbot with external knowledge access:</p>
       <ul>
         <li>Real-time web search for latest equipment updates</li>
@@ -248,7 +98,7 @@
     </div>
 
     <div class="feature-box">
-      <h4>💬 Natural Conversational Interface</h4>
+      <h4>Natural Conversational Interface</h4>
       <ul>
         <li>Context-aware conversations with memory of previous interactions</li>
         <li>Multi-turn dialogues for complex troubleshooting scenarios</li>
@@ -313,7 +163,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-number">60%</div>
-        <div class="stat-label">Downtime ↓</div>
+        <div class="stat-label">Prediction Latency ↓</div>
       </div>
       <div class="stat-card">
         <div class="stat-number">50+</div>
